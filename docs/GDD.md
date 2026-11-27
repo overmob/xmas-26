@@ -457,7 +457,7 @@ Punti dalle difficoltà misurate (`sim:score`, neve compresa), stelle da partite
 
 ### Pubblicazione (19/11/2026)
 - Storia ripulita dai dati personali (autore e committer di tutti i commit = OverBurt con l'indirizzo noreply di GitHub), repository ricreato per eliminare le copie vecchie, poi reso **pubblico**.
-- **GitHub Pages**: https://overburt.github.io/xmas-26/, pubblicato da GitHub Actions (`.github/workflows/pages.yml`) a ogni push su `main`, con l'indirizzo pubblico per le anteprime impostato nel workflow.
+- **GitHub Pages**: https://overmob.github.io/xmas-26/, pubblicato da GitHub Actions (`.github/workflows/pages.yml`) a ogni push su `main`, con l'indirizzo pubblico per le anteprime impostato nel workflow.
 
 ### Revisione dopo la prova su telefono: issue #1 (18/11/2026)
 Richieste dell'utente raccolte nella issue GitHub #1, fatte tutte e pubblicate la sera stessa.
@@ -485,6 +485,9 @@ Richieste dell'utente raccolte nella issue GitHub #1, fatte tutte e pubblicate l
 - **Regia d'apertura, ordine definitivo**: il nome del livello compare in alto sul cielo (`INTRO.titoloY`, non più sopra le case), resta 2 s a camera ferma (`attesa`), sfuma in 0,8 s (`titoloSfuma`) e solo dopo parte il movimento di 6,2 s: circa 9 s in tutto, saltabili con un tocco. Durante la regia l'HUD mostra solo «Tocca per saltare» (niente pacchi e punti, che sul telefono toccherebbero il titolo). Misurato sull'S21: camera ferma fino a 2,7 s, in corsa a 6 s, livello pronto a 9,2 s.
 - **Pagina di avvio, composizione definitiva**: luna e gufo più a destra in tutto il gioco (`GFX.moon.x` 905 → 1000; il promontorio roccioso delle montagne lontane spostato a x 1125 perché non resti sotto la luna); titolo alto nel cielo, centrato nello spazio a sinistra della luna, con le lucine centrate sopra e PLAY in asse sotto, appena sopra la fionda (`GFX.titolo`); pulsanti in basso a destra, tutti in vista, compreso Livelli (da lì si sceglie un livello senza passare da PLAY). Su computer il nome del livello nell'HUD sta sulla riga dei tre pallini. Banner `og.png` e anteprime dei livelli rifatti; service worker `xmas26-v7`.
 - **Verifiche**: `npm test` 9 su 9, build riuscita. Chrome desktop: pagina di avvio, mira, pagina dei livelli, renna, terza casa. S21: pagina di avvio (anche a schermo intero), mira con pulsanti e suggerimento nascosti, finestra finale sotto i pulsanti, terza casa intera in volo; disegno 4,1–4,3 ms a scena ferma sul terzo livello, 60 FPS in volo (non a schermo intero, canvas 1194×560). Non verificati: suoni, pulsante Installa premuto davvero, iPhone.
+
+### Spostamento nell'organizzazione overmob (27/11/2026)
+- Repository trasferito da OverBurt all'organizzazione **overmob**: https://github.com/overmob/xmas-26. Gioco ripubblicato su **https://overmob.github.io/xmas-26/** (il vecchio indirizzo overburt.github.io non serve più il gioco). om4overmob resta gestore con permesso di scrittura (membro dell'organizzazione).
 
 ## 8. Decisioni prese (17/11/2026)
 

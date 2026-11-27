@@ -30,7 +30,7 @@ jobs:
         run: npm run build
         env:
           # Indirizzo pubblico (con la barra finale): riempie canonical, og:url, og:image e i dati strutturati
-          VITE_SITE_URL: https://overburt.github.io/xmas-26/
+          VITE_SITE_URL: https://overmob.github.io/xmas-26/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

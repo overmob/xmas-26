@@ -21,9 +21,9 @@ The chronological history with measurements is in [docs/GDD.md](docs/GDD.md).
 - After significant changes update `docs/GDD.md` (chronological section) and `docs/HANDOFF.md`. Commit only on request.
 
 ## Publishing — read [HANDOFF §11](docs/HANDOFF.md) before any push
-- The game is live at https://overburt.github.io/xmas-26/ from the **public** repository `OverBurt/xmas-26`: **every push on `main` is published** to players by `.github/workflows/pages.yml`.
+- The game is live at https://overmob.github.io/xmas-26/ from the **public** repository `overmob/xmas-26`: **every push on `main` is published** to players by `.github/workflows/pages.yml`.
 - Push only when the user asks to publish. Before pushing: `npm test`, `npm run build`, scores/stars regenerated if levels changed, docs updated. After pushing: follow the run (`gh run watch`), check the site responds, report.
-- Who may update and publish: **OverBurt** (owner) and **om4overmob** (manager, write permission). Settings (Pages, visibility, collaborators) stay with OverBurt.
+- The repository belongs to the **overmob** organisation. Who updates and publishes: **OverBurt** (org admin, also settings: Pages, visibility, collaborators) and **om4overmob** (manager, write permission).
 - **Privacy**: commits must be authored with a GitHub noreply address — `OverBurt <36509480+OverBurt@users.noreply.github.com>` or `om4overmob <270955320+om4overmob@users.noreply.github.com>`; never commit personal data (emails, `/Users/...` paths, device serials, local IPs, tokens), `.env` or `.idea/`.
 - Never force-push `main` or rewrite history without an explicit request; to undo a publication, `git revert` and push.
 - Bump `VERSIONE` in `public/sw.js` when fixed-name files change (music, icons, manifest, `og.png`).

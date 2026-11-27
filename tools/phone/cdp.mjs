@@ -2,7 +2,7 @@
 // Prerequisiti: adb collegato, `adb forward tcp:9222 localabstract:chrome_devtools_remote`.
 // Uso: node tools/phone/cdp.mjs "<espressione JS>"   (le Promise vengono attese)
 // La scheda si sceglie per indirizzo: di default il server locale; per il gioco pubblicato
-// CDP_MATCH=overburt.github.io node tools/phone/cdp.mjs "..."
+// CDP_MATCH=overmob.github.io node tools/phone/cdp.mjs "..."
 const MATCH = process.env.CDP_MATCH || 'localhost:5173';
 const tabs = await (await fetch('http://localhost:9222/json')).json();
 const pages = tabs.filter((t) => t.type === 'page' && t.url.includes(MATCH));

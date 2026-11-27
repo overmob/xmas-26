@@ -31,7 +31,7 @@ snow and ice that break realistically. A parcel is delivered (and scores points)
 | **M5 direction and UX**: audio (synthesized effects + pre-recorded music, separate music/effects volume and mute), "Buone Feste" end screen, plugged-opening labels, **"Avanti" button to the next level, total stars** | ✅ on the S21 too — **sounds never listened to by the agent: the user judges them** |
 | Three levels of increasing difficulty, calibrated (19/11) | ✅ |
 | **Issue #1 (review after the phone test, 18/11)**: start page with PLAY, graphic level page with previews, icon buttons + Install, buttons hidden while aiming/flying, closer aim view, softer snow sound, owl-in-the-moon icon and banner, end panel clear of the buttons, lower third house on level 3, foreground parallax layer, side reindeer with head up | ✅ on desktop and on the S21, published on 18/11 — **sounds not listened to by the agent** |
-| **M6**: quality tiers ✅, idle frame halving + text cache ✅, **offline service worker + installable manifest ✅ (tested with `vite preview`, server stopped)**, HTTPS publishing ✅ (**GitHub Pages: https://overburt.github.io/xmas-26/**, automatic at every push on `main`, see §9), iOS test ❌ (planned by the user) | partial |
+| **M6**: quality tiers ✅, idle frame halving + text cache ✅, **offline service worker + installable manifest ✅ (tested with `vite preview`, server stopped)**, HTTPS publishing ✅ (**GitHub Pages: https://overmob.github.io/xmas-26/**, automatic at every push on `main`, see §9), iOS test ❌ (planned by the user) | partial |
 
 ## 3. Running the project
 
@@ -289,7 +289,7 @@ Music (pre-recorded in `public/audio/musica.m4a`, AAC 48 kbps mono, 855 KB, 140.
 - **Audio never listened to by the agent** (no audio output in its browser): kazoo sling voice, recorded music, crystal tinkle, "Fiu!" of vanishing gifts, volumes. The user judges them; tune `AUDIO` / `effetti.js`.
 - **iOS never tested** (rotate overlay, Home Screen hint, audio unlock on first touch, AAC loop, service worker): planned by the user.
 - **Social previews need the public URL**: set `VITE_SITE_URL` in `.env` (with trailing slash) before building, otherwise `og:url`/`og:image` stay relative. App name shown to players: "Biglietto d'auguri - GAME" (project/repo stay Xmas-26).
-- **Published** on GitHub Pages (public repository `OverBurt/xmas-26`): every push on `main` rebuilds and republishes through `.github/workflows/pages.yml`.
+- **Published** on GitHub Pages (public repository `overmob/xmas-26`): every push on `main` rebuilds and republishes through `.github/workflows/pages.yml`.
 - Text uses system rounded fonts only (`GFX.font`); on devices without one it falls back to the system sans.
 - The drawing deliberately exceeds the physical polygons in a few places (roof snow, gift bows, snowman hats, enlarged tree crystals, ground snow mounds): see GDD.
 - Idle frame halving (`IDLE_DIV`): ambient animations (snow, stars, crystals in the wind) run at 30 FPS while the scene waits for the player; any gesture or movement brings back 60.
@@ -301,7 +301,7 @@ Music (pre-recorded in `public/audio/musica.m4a`, AAC 48 kbps mono, 855 KB, 140.
 
 ## 9. Recommended next steps
 
-1. **Published on GitHub Pages** (19/11): https://overburt.github.io/xmas-26/ — **how publishing works and the rules for every agent: §11**.
+1. **Published on GitHub Pages** (19/11): https://overmob.github.io/xmas-26/ — **how publishing works and the rules for every agent: §11**.
    Still to check by hand: social preview with a link debugger, install as an app on Android (Chrome reports no installability errors), "Condividi" on the phone.
 2. **iOS test** (user, planned): layout, audio, offline.
 3. Listen to the audio on the phone and tune volumes.
@@ -309,7 +309,7 @@ Music (pre-recorded in `public/audio/musica.m4a`, AAC 48 kbps mono, 855 KB, 140.
 
 ## 10. Git and conventions
 
-- Branch `main`, remote `origin` = **public** repository `github.com/OverBurt/xmas-26` (every push on `main` is published, see §11). `variante-albero` already merged (fast-forward), only local. `.env` and `.idea/` are not versioned (template in `.env.example`). Commit messages in Italian, with a short descriptive title and bullet points; final attribution line `Co-Authored-By` as the harness asks.
+- Branch `main`, remote `origin` = **public** repository `github.com/overmob/xmas-26` (every push on `main` is published, see §11). `variante-albero` already merged (fast-forward), only local. `.env` and `.idea/` are not versioned (template in `.env.example`). Commit messages in Italian, with a short descriptive title and bullet points; final attribution line `Co-Authored-By` as the harness asks.
 - Commit only when the user asks for it; push only when the user asks to publish (§11). Update [GDD.md](GDD.md) (chronological section with measurements) and this file after every significant change.
 - Comments and UI texts in Italian; all tunable constants go in `config.js` with a comment (house measures in `HOUSE`, re-exported by `house.js` for the renderer; snow powder in `SNOW.powder`; tap slop in `GESTURE`).
 - Stacked pieces: import `GAP` (and `ccw`) from `src/physics/polygon.js`, never redefine them.
@@ -317,17 +317,19 @@ Music (pre-recorded in `public/audio/musica.m4a`, AAC 48 kbps mono, 855 KB, 140.
 
 ## 11. Publishing (rules for every agent)
 
-The game is live at **https://overburt.github.io/xmas-26/**, served by GitHub Pages from the **public** repository `OverBurt/xmas-26`.
+The game is live at **https://overmob.github.io/xmas-26/**, served by GitHub Pages from the **public** repository `overmob/xmas-26`.
 **A push on `main` is a publication**: players see it within ~1 minute.
 
 ### Who can update and publish
-- **OverBurt** — owner (also repository settings: visibility, Pages, collaborators).
-- **om4overmob** — manager authorised by the owner on 19/11 for updates and publishing: collaborator with **write** permission (push to `main` = publish). Invited on 19/11; active once the invitation is accepted. As a collaborator on a personal repository it cannot change settings (Pages, visibility): those stay with OverBurt.
+- The repository belongs to the **overmob** GitHub organisation (moved from the personal account OverBurt on 27/11; github.com redirects the old repository address, the old Pages address `overburt.github.io/xmas-26/` no longer serves the game).
+- **OverBurt** — organisation admin (repository settings: visibility, Pages, collaborators).
+- **om4overmob** — manager for updates and publishing: organisation member with **write** permission (push to `main` = publish).
+- Other overmob members have the access the organisation gives them (admin/write); check with `gh api "repos/overmob/xmas-26/collaborators?affiliation=all"`.
 
 ### How it works
 - Workflow [`.github/workflows/pages.yml`](../.github/workflows/pages.yml), triggered by every push on `main` (or by hand: `gh workflow run pages.yml`):
-  `npm ci` → `npm run build` with `VITE_SITE_URL=https://overburt.github.io/xmas-26/` → upload of `dist/` → deploy to Pages.
-- Pages source = "GitHub Actions" (already set; if it is ever lost: `gh api -X POST repos/OverBurt/xmas-26/pages -f build_type=workflow`).
+  `npm ci` → `npm run build` with `VITE_SITE_URL=https://overmob.github.io/xmas-26/` → upload of `dist/` → deploy to Pages.
+- Pages source = "GitHub Actions" (already set; if it is ever lost: `gh api -X POST repos/overmob/xmas-26/pages -f build_type=workflow`).
 - `VITE_SITE_URL` (with the trailing slash) fills `canonical`, `og:url`, `og:image`, `twitter:image` and the JSON-LD in `index.html`.
   In CI it comes from the workflow; locally from `.env` (not versioned; template `.env.example`).
 - `base: './'` in `vite.config.js`: every path is relative, so the site works under `/xmas-26/`.
@@ -348,8 +350,8 @@ The game is live at **https://overburt.github.io/xmas-26/**, served by GitHub Pa
 
 ### After pushing
 - Follow the run: `gh run list --workflow pages.yml --limit 1` then `gh run watch <id> --exit-status` (run it in the background: about 1 minute).
-- Check the site: `curl -s -o /dev/null -w '%{http_code}' https://overburt.github.io/xmas-26/` (also `sw.js`, `manifest.webmanifest`, `og.png`, `audio/musica.m4a`, the `assets/index-*.js` named in the page) and that `og:image` holds the full address.
-- When possible, open it on the phone: see [tools/phone/README.md](../tools/phone/README.md) ("Gioco pubblicato", `CDP_MATCH=overburt.github.io`). Measured on 19/11 on the S21: real-finger throw 56–72 FPS, physics < 2 ms, offline reload works, no installability errors.
+- Check the site: `curl -s -o /dev/null -w '%{http_code}' https://overmob.github.io/xmas-26/` (also `sw.js`, `manifest.webmanifest`, `og.png`, `audio/musica.m4a`, the `assets/index-*.js` named in the page) and that `og:image` holds the full address.
+- When possible, open it on the phone: see [tools/phone/README.md](../tools/phone/README.md) ("Gioco pubblicato", `CDP_MATCH=overmob.github.io`). Measured on 19/11 on the S21: real-finger throw 56–72 FPS, physics < 2 ms, offline reload works, no installability errors.
 - Report to the user the address, the run result and what was checked.
 
 ### If something goes wrong
