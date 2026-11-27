@@ -321,7 +321,7 @@ The game is live at **https://overmob.github.io/xmas-26/**, served by GitHub Pag
 **A push on `main` is a publication**: players see it within ~1 minute.
 
 ### Who can update and publish
-- The repository belongs to the **overmob** GitHub organisation (moved from the personal account OverBurt on 27/11; github.com redirects the old repository address, the old Pages address `overburt.github.io/xmas-26/` no longer serves the game).
+- The repository belongs to the **overmob** GitHub organisation (moved from the personal account OverBurt on 27/11; github.com redirects the old repository address). The old game address `https://overburt.github.io/xmas-26/` is kept alive by the separate repository [OverBurt/overburt.github.io](https://github.com/OverBurt/overburt.github.io), which only redirects to the new address (keeping `?level`/`?debug`) and replaces the old service worker of installed copies with one that clears the cache, unregisters and moves open tabs to the new address. Do not delete it.
 - **OverBurt** — organisation admin (repository settings: visibility, Pages, collaborators).
 - **om4overmob** — manager for updates and publishing: organisation member with **write** permission (push to `main` = publish).
 - Other overmob members have the access the organisation gives them (admin/write); check with `gh api "repos/overmob/xmas-26/collaborators?affiliation=all"`.

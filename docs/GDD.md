@@ -488,6 +488,7 @@ Richieste dell'utente raccolte nella issue GitHub #1, fatte tutte e pubblicate l
 
 ### Spostamento nell'organizzazione overmob (27/11/2026)
 - Repository trasferito da OverBurt all'organizzazione **overmob**: https://github.com/overmob/xmas-26. Gioco ripubblicato su **https://overmob.github.io/xmas-26/** (il vecchio indirizzo overburt.github.io non serve più il gioco). om4overmob resta gestore con permesso di scrittura (membro dell'organizzazione).
+- **Vecchio indirizzo ancora valido**: il repository separato OverBurt/overburt.github.io (sito personale di OverBurt) pubblica solo `xmas-26/index.html`, che porta al nuovo indirizzo conservando i parametri, un `sw.js` di pulizia (chi aveva installato il gioco dal vecchio indirizzo: svuota la cache, si disinstalla, porta le schede al nuovo indirizzo) e un `404.html` per gli altri vecchi percorsi. Verificato in Chrome: `overburt.github.io/xmas-26/?level=bosco-di-cristallo` → `overmob.github.io/xmas-26/?level=bosco-di-cristallo`, livello caricato.
 
 ## 8. Decisioni prese (17/11/2026)
 
